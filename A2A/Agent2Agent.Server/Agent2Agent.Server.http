@@ -1,0 +1,6 @@
+@Agent2Agent.Server_HostAddress = http://localhost:5210
+
+GET {{Agent2Agent.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

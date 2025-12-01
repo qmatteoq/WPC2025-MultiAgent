@@ -1,0 +1,19 @@
+[project]
+name = "agent2agent-client"
+version = "0.1.0"
+description = "Agent-to-Agent Client Application"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "agent-framework-a2a",
+    "agent-framework",
+    "python-dotenv",
+    "httpx",
+    "typing-extensions",
+    "azure-identity",
+]
+
+[tool.uv]
+dev-dependencies = []
+
+[tool.uv.sources]

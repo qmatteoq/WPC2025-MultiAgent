@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Agent2Agent.Server/Agent2Agent.Server.csproj" />
+  <Project Path="MFA-Copilot.AppHost/MFA-Copilot.AppHost.csproj" />
+  <Project Path="MFA-Copilot.ServiceDefaults/MFA-Copilot.ServiceDefaults.csproj" />
+</Solution>

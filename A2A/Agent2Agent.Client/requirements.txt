@@ -1,0 +1,9 @@
+# Core dependencies
+agent-framework-a2a
+agent-framework
+python-dotenv
+httpx
+typing-extensions
+
+# Azure dependencies
+azure-identity

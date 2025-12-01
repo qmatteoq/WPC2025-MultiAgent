@@ -1,0 +1,15 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+    "version": "v1.6",
+    "name": "DA-Triage",
+    "description": "Declarative agent created with Microsoft 365 Agents Toolkit",
+    "instructions": "$[file('instruction.txt')]",
+    "worker_agents": [
+        {
+            "id": "T_6bbe1e21-ad06-9e07-becb-04dd95a0cf44"
+        },
+        {
+            "id": "T_c2c2b103-24e3-9f61-ac7c-34f651a7940f"
+        }
+    ]
+}
