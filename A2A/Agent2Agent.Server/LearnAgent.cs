@@ -24,20 +24,17 @@ namespace Agent2Agent.Server
 
       
 
-        public (AIAgent, AgentCard) CreateAgent()
+        public AIAgent CreateAgent()
         {
             var agent = new ChatClientAgent(
                _client,
                name: AgentName,
                instructions: AgentInstructions);
 
-            var card = GetLearnAgentCard();
-
-            return new(agent, card);
-
+            return agent;
         }
 
-        public AgentCard GetLearnAgentCard()
+        public AgentCard GetLearnAgentCard(string baseUrl = "http://localhost:5210")
         {
             var capabilities = new AgentCapabilities()
             {
@@ -66,7 +63,7 @@ namespace Agent2Agent.Server
                 DefaultOutputModes = ["text"],
                 Capabilities = capabilities,
                 Skills = [learnQuery],
-                Url = "http://localhost:5210"
+                Url = baseUrl
             };
         }
     }

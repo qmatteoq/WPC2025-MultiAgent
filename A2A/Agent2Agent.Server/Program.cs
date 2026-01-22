@@ -54,19 +54,29 @@ if (app.Environment.IsDevelopment())
 // Enable CORS middleware
 app.UseCors();
 
-AIAgent hostAgent;
-AgentCard hostCard;
-
 LearnAgent learnAgent = new LearnAgent(client);
+var hostAgent = learnAgent.CreateAgent();
 
-(hostAgent, hostCard) = learnAgent.CreateAgent();
-
-//Map custom agent card endpoint at the correct path
-app.MapGet("/.well-known/agent.json", () => Results.Json(hostCard))
+//Map custom agent card endpoint that constructs URL dynamically from the request
+app.MapGet("/.well-known/agent.json", (HttpContext context) => 
+{
+    var request = context.Request;
+    
+    // Check for forwarded headers (used by dev tunnels and proxies)
+    var forwardedHost = request.Headers["X-Forwarded-Host"].FirstOrDefault();
+    var forwardedProto = request.Headers["X-Forwarded-Proto"].FirstOrDefault();
+    
+    var scheme = forwardedProto ?? request.Scheme;
+    var host = forwardedHost ?? request.Host.ToString();
+    
+    var baseUrl = $"{scheme}://{host}";
+    var hostCard = learnAgent.GetLearnAgentCard(baseUrl);
+    return Results.Json(hostCard);
+})
     .WithName("AgentCard")
     .Produces<AgentCard>(200);
 
-var a2aTaskManager = app.MapA2A(hostAgent, path: "/", agentCard: hostCard, taskManager => app.MapWellKnownAgentCard(taskManager, "/"));
+var a2aTaskManager = app.MapA2A(hostAgent, path: "/", agentCard: null, taskManager => app.MapWellKnownAgentCard(taskManager, "/"));
 
 
 app.Run();
