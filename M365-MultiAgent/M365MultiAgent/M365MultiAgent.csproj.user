@@ -4,6 +4,6 @@
     <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup>
-    <ActiveDebugProfile>Start Project</ActiveDebugProfile>
+    <ActiveDebugProfile>Microsoft 365 Agents Playground</ActiveDebugProfile>
   </PropertyGroup>
 </Project>

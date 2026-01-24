@@ -11,10 +11,10 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace M365MultiAgent.Bot;
 
-public class WeatherAgentBot : AgentApplication
+public class SkillingAgentBot : AgentApplication
 {
     private readonly IConfiguration configuration;
-    public WeatherAgentBot(AgentApplicationOptions options, IConfiguration configuration) : base(options)
+    public SkillingAgentBot(AgentApplicationOptions options, IConfiguration configuration) : base(options)
     {
         OnConversationUpdate(ConversationUpdateEvents.MembersAdded, WelcomeMessageAsync);
         OnActivity(ActivityTypes.Message, MessageActivityAsync, rank: RouteRank.Last);
@@ -43,7 +43,7 @@ public class WeatherAgentBot : AgentApplication
 
         var workflow = AgentWorkflowBuilder.BuildSequential(learnAgent, enterpriseAgent, reportAgent);
         var workflowAgent = workflow.AsAgent();
-        var thread = workflowAgent.GetNewThread();
+        var thread = await workflowAgent.GetNewThreadAsync();
 
         await turnContext.StreamingResponse.QueueInformativeUpdateAsync("Working on a response for you");
 
@@ -63,7 +63,7 @@ public class WeatherAgentBot : AgentApplication
         {
             if (member.Id != turnContext.Activity.Recipient.Id)
             {
-                await turnContext.SendActivityAsync(MessageFactory.Text("Hello and Welcome! I'm here to help with all your weather forecast needs!"), cancellationToken);
+                await turnContext.SendActivityAsync(MessageFactory.Text("Hello and Welcome! I'm here to help with all your skilling needs!"), cancellationToken);
             }
         }
     }

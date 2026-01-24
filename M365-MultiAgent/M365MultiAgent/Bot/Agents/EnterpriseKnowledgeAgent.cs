@@ -1,4 +1,6 @@
 ﻿using Azure.AI.Agents.Persistent;
+using Azure.AI.Projects;
+using Azure.AI.Projects.OpenAI;
 using Azure.Identity;
 using Microsoft.Agents.AI;
 
@@ -6,7 +8,7 @@ namespace M365MultiAgent.Bot.Agents
 {
     public class EnterpriseKnowledgeAgent
     {
-        private string AgentName = "EnterpriseKnowledgeAgent";
+        private string agentName = "enterprise-knowledge-agent";
         private readonly string foundryEndpoint;
 
         public EnterpriseKnowledgeAgent(IConfiguration configuration)
@@ -16,8 +18,12 @@ namespace M365MultiAgent.Bot.Agents
 
         public async Task<AIAgent> InitializeAgent()
         {
-            var persistentAgentsClient = new PersistentAgentsClient(foundryEndpoint, new AzureCliCredential());
-            return await persistentAgentsClient.GetAIAgentAsync("asst_bLK9gsSMArlybJYNflrIne49");
+            AIProjectClient projectClient = new(endpoint: new Uri(foundryEndpoint), tokenProvider: new DefaultAzureCredential());
+            AgentRecord agentRecord = projectClient.Agents.GetAgent(agentName);
+
+            var agent = projectClient.AsAIAgent(agentRecord);
+
+            return agent;
         }
     }
 }

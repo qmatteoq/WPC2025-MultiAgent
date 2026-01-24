@@ -34,7 +34,7 @@ builder.AddAgentApplicationOptions();
 builder.Services.AddTransient<AgentApplicationOptions>();
 
 // Add the bot (which is transient)
-builder.AddAgent<M365MultiAgent.Bot.WeatherAgentBot>();
+builder.AddAgent<M365MultiAgent.Bot.SkillingAgentBot>();
 
 var app = builder.Build();
 
