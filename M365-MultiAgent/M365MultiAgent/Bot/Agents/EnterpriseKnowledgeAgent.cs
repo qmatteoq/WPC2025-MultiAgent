@@ -8,12 +8,13 @@ namespace M365MultiAgent.Bot.Agents
 {
     public class EnterpriseKnowledgeAgent
     {
-        private string agentName = "enterprise-knowledge-agent";
+        private readonly string agentName;
         private readonly string foundryEndpoint;
 
         public EnterpriseKnowledgeAgent(IConfiguration configuration)
         {
             foundryEndpoint = configuration["Azure:FoundryEndpoint"] ?? throw new ArgumentNullException("FoundryEndpoint configuration is missing");
+            agentName = configuration["Azure:FoundryAgentName"] ?? throw new ArgumentNullException("FoundryAgentName configuration is missing");
         }
 
         public async Task<AIAgent> InitializeAgent()

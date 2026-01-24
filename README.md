@@ -6,10 +6,9 @@ Welcome to the **WPC 2025 Multi-Agent Demo Repository**! This collection showcas
 
 This repository contains multiple projects demonstrating different approaches to building and orchestrating multi-agent systems using Microsoft technologies. Each project highlights specific patterns and capabilities:
 
-- **Agent-to-Agent Communication** (A2A protocol)
-- **Multi-Agent Orchestration** with Microsoft 365 Agents SDK
-- **Declarative Agents** for Microsoft 365 Copilot
-- **Copilot Studio Integration** for enterprise conversational AI
+- **Agent-to-Agent Communication** (A2A protocol) - Distributed agent communication
+- **Multi-Agent Workflows** with Microsoft 365 Agents SDK - Sequential agent orchestration
+- **Declarative Agents** for Microsoft 365 Copilot - Multi-agent orchestration with worker agents
 
 ## 📁 Repository Structure
 
@@ -17,19 +16,24 @@ This repository contains multiple projects demonstrating different approaches to
 
 **Location:** `A2A/`
 
-Demonstrates the **Agent-to-Agent (A2A) framework** for connecting multiple agents in a distributed architecture. This solution showcases how agents can discover, communicate, and collaborate using a standardized protocol.
+Demonstrates the **Agent-to-Agent (A2A) protocol** for connecting multiple agents in a distributed architecture. This solution showcases how agents can discover, communicate, and collaborate using a standardized protocol.
 
 **Key Components:**
-- **Agent2Agent.Server** (.NET): A2A-enabled server exposing a Learn Agent that provides Microsoft documentation assistance using MCP (Model Context Protocol)
-- **Agent2Agent.Client** (Python): Client application demonstrating workflow orchestration by chaining the A2A agent with a summarizer agent
-- **MFA-Copilot.AppHost**: .NET Aspire host for managing the multi-agent application lifecycle
+- **Agent2Agent.Server** (.NET): A2A-enabled server exposing a LearnAgent that answers questions about Microsoft products and services using Azure OpenAI
+- **Agent2Agent.Client** (Python): Client application that creates a workflow by chaining the remote A2A LearnAgent with a local Summarizer agent
+- **MFA-Copilot.AppHost**: .NET Aspire host for orchestrating the server and client applications, including dev tunnel support
+
+**Workflow Architecture:**
+```
+User Query → A2A LearnAgent (remote) → Summarizer Agent (local) → Final Output
+```
 
 **Key Features:**
 - Agent discovery via agent cards (`.well-known/agent.json`)
 - Standardized A2A protocol communication
-- Workflow-based agent orchestration
+- Workflow-based agent chaining using `agent-framework`
 - Integration with Azure OpenAI
-- Real-time streaming responses
+- .NET Aspire orchestration with dev tunnels
 
 ---
 
@@ -37,18 +41,29 @@ Demonstrates the **Agent-to-Agent (A2A) framework** for connecting multiple agen
 
 **Location:** `M365-MultiAgent/`
 
-A complete multi-agent application built with the **Microsoft 365 Agents SDK** and **Semantic Kernel**, demonstrating how to create conversational AI agents that can be deployed in Microsoft Teams and tested in the Microsoft 365 Agents Playground.
+A complete multi-agent application built with the **Microsoft 365 Agents SDK**, demonstrating sequential workflow orchestration with three specialized agents. Can be deployed in Microsoft Teams or tested in the Microsoft 365 Agents Playground.
 
 **Key Components:**
 - **M365Agent**: Microsoft 365 Agents Toolkit project with app manifest and deployment configuration
-- **M365MultiAgent**: ASP.NET Core bot application implementing the Weather Agent
+- **M365MultiAgent**: ASP.NET Core bot application implementing the Skilling Agent Bot with three sub-agents
+
+**Agent Workflow Architecture:**
+```
+User Query → LearnAgent → EnterpriseKnowledgeAgent → ReportAgent → Final Response
+```
+
+**The Three Agents:**
+1. **LearnAgent**: Answers questions about Microsoft products using the Microsoft Learn MCP (Model Context Protocol) endpoint
+2. **EnterpriseKnowledgeAgent**: Retrieves enterprise-specific knowledge from an Azure AI Foundry agent
+3. **ReportAgent**: Consolidates information from the previous agents into a detailed Markdown report
 
 **Key Features:**
-- Integration with Microsoft Teams
-- Support for Microsoft 365 Agents Playground
-- Azure OpenAI-powered conversational capabilities
+- Sequential multi-agent workflow using `AgentWorkflowBuilder`
+- MCP integration with Microsoft Learn documentation
+- Azure AI Foundry integration for enterprise knowledge
+- Streaming responses in Microsoft Teams
+- Support for Microsoft 365 Agents Playground testing
 - Dev tunnel support for local development
-- Production-ready authentication and state management
 
 ---
 
@@ -56,75 +71,65 @@ A complete multi-agent application built with the **Microsoft 365 Agents SDK** a
 
 **Location:** `Multi-DA/`
 
-Showcases multiple **Declarative Agents** for Microsoft 365 Copilot, each specialized for different organizational functions. This demonstrates how declarative agents can be used to create purpose-built Copilot experiences without custom code.
+Showcases **Declarative Agents** for Microsoft 365 Copilot with a **multi-agent orchestration pattern** using worker agents. This demonstrates how declarative agents can route requests to specialized agents without custom code.
 
 **Projects:**
-- **DA-HRAgent**: HR-focused declarative agent for employee assistance
-- **DA-ITAgent**: IT support declarative agent for technical queries
-- **DA-Triage**: Triage agent for routing and prioritizing requests
+- **DA-HRAgent**: HR-focused declarative agent for employee assistance (grounded with SharePoint HR content)
+- **DA-ITAgent**: IT support declarative agent for technical queries (grounded with SharePoint IT content)
+- **DA-Triage**: Orchestrator agent that routes requests to the appropriate specialized agent using the worker_agents capability
+
+**Multi-Agent Architecture:**
+```
+User Query → DA-Triage (Orchestrator)
+                ├── DA-HRAgent (HR topics: payroll, benefits, leave)
+                └── DA-ITAgent (IT topics: network, hardware, accounts)
+```
 
 **Key Features:**
-- No-code/low-code agent creation
-- Customized instructions and behavior per agent
-- Grounding with organizational knowledge
-- Conversation starters for user guidance
+- No-code multi-agent orchestration using `worker_agents`
+- Specialized instructions per agent for focused responses
+- SharePoint grounding via `OneDriveAndSharePoint` capability
+- Automatic request routing based on topic classification
 - Integration with Microsoft 365 Copilot
-
----
-
-### 💬 MultiAgent.CopilotStudio - Copilot Studio Integration
-
-**Location:** `MultiAgent.CopilotStudio/`
-
-Demonstrates integration with **Microsoft Copilot Studio** (formerly Power Virtual Agents) for building enterprise conversational AI experiences that can be orchestrated with other AI agents.
-
-**Key Components:**
-- Connection to Copilot Studio agents via Direct Line API
-- Authentication with Microsoft Entra ID
-- Support for both streaming and non-streaming responses
-- Configuration-driven agent discovery
-
-**Key Features:**
-- Enterprise-grade conversational AI
-- Integration with Power Platform ecosystem
-- Multi-cloud support (Prod, GCC, DoD, etc.)
-- Published and draft agent testing
-- Workflow orchestration capabilities
 
 ---
 
 ## 🛠 Technologies Used
 
-- **Microsoft 365 Agents SDK** - Framework for building conversational AI agents
-- **Semantic Kernel** - AI orchestration SDK
-- **A2A Framework** - Agent-to-Agent communication protocol
-- **Azure OpenAI** - Large language model capabilities
-- **Microsoft Copilot Studio** - Enterprise conversational AI platform
-- **Microsoft Teams** - Deployment platform for agents
-- **.NET 8.0** - Backend runtime
-- **Python** - Client applications and notebooks
-- **.NET Aspire** - Cloud-native orchestration
-- **Microsoft 365 Agents Toolkit** - Development and deployment tooling
+| Technology | Description |
+|------------|-------------|
+| **Microsoft 365 Agents SDK** | Framework for building conversational AI agents |
+| **A2A Protocol** | Agent-to-Agent communication standard |
+| **Model Context Protocol (MCP)** | Protocol for connecting AI models to external tools and data |
+| **Azure OpenAI** | Large language model capabilities |
+| **Azure AI Foundry** | Enterprise AI agent hosting and management |
+| **Microsoft Teams** | Deployment platform for custom engine agents |
+| **Microsoft 365 Copilot** | Platform for declarative agents |
+| **.NET 10.0** | Backend runtime |
+| **Python 3.8+** | Client applications |
+| **.NET Aspire** | Cloud-native orchestration |
+| **Microsoft 365 Agents Toolkit** | Development and deployment tooling |
 
 ## 🎓 Learning Objectives
 
 By exploring these projects, you'll understand:
 
-1. **Agent Communication Patterns**: How agents discover and communicate using standardized protocols
-2. **Workflow Orchestration**: Chaining multiple agents to accomplish complex tasks
-3. **Declarative vs. Code-First Approaches**: When to use declarative agents vs. custom-coded solutions
-4. **Enterprise Integration**: Connecting agents with Microsoft 365, Copilot Studio, and Azure services
-5. **Multi-Agent Architectures**: Different patterns for organizing and coordinating multiple AI agents
-6. **Deployment Strategies**: Local development, testing, and production deployment options
+1. **A2A Protocol**: How agents discover and communicate using agent cards and standardized protocols
+2. **Sequential Workflows**: Chaining multiple agents in a pipeline to accomplish complex tasks
+3. **MCP Integration**: Connecting agents to external data sources via Model Context Protocol
+4. **Declarative Multi-Agent**: Using worker agents to orchestrate multiple declarative agents without code
+5. **Azure AI Foundry**: Leveraging persistent enterprise agents for organizational knowledge
+6. **Deployment Options**: Local development with Aspire/dev tunnels, Teams deployment, and Copilot integration
 
 ## 🚀 Getting Started
 
 Each project folder contains its own README with specific setup instructions. Generally, you'll need:
 
 - **Visual Studio 2022** or **Visual Studio Code** with Microsoft 365 Agents Toolkit extension
-- **.NET 8.0 SDK**
-- **Python 3.8+** (for Python projects)
-- **Azure OpenAI** or **OpenAI API** access
+- **.NET 10.0 SDK**
+- **Python 3.8+** with [uv](https://docs.astral.sh/uv/) package manager (for Python projects)
+- **Azure OpenAI** access
+- **Azure AI Foundry** project (for EnterpriseKnowledgeAgent)
 - **Microsoft 365** developer account (for Teams deployment)
 - **Microsoft 365 Copilot license** (for declarative agents)
 
@@ -132,10 +137,10 @@ Each project folder contains its own README with specific setup instructions. Ge
 
 - [Microsoft 365 Agents SDK Documentation](https://github.com/microsoft/Agents)
 - [Microsoft 365 Agents Toolkit](https://docs.microsoft.com/microsoftteams/platform/toolkit/teams-toolkit-fundamentals)
-- [Semantic Kernel](https://learn.microsoft.com/semantic-kernel/)
+- [A2A Protocol Specification](https://github.com/google/A2A)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
 - [Declarative Agents for Microsoft 365](https://learn.microsoft.com/microsoft-365-copilot/extensibility/build-declarative-agents)
-- [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/)
-- [A2A Framework Documentation](https://github.com/microsoft/agents-a2a)
+- [Azure AI Foundry](https://learn.microsoft.com/azure/ai-studio/)
 
 ## 📄 License
 
