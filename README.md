@@ -45,7 +45,7 @@ A complete multi-agent application built with the **Microsoft 365 Agents SDK**, 
 
 **Key Components:**
 - **M365Agent**: Microsoft 365 Agents Toolkit project with app manifest and deployment configuration
-- **M365MultiAgent**: ASP.NET Core bot application implementing the Skilling Agent Bot with three sub-agents
+- **M365MultiAgent**: Microsoft 365 Agents SDK application implementing the Skilling Agent Bot with three sub-agents
 
 **Agent Workflow Architecture:**
 ```
@@ -54,7 +54,7 @@ User Query → LearnAgent → EnterpriseKnowledgeAgent → ReportAgent → Final
 
 **The Three Agents:**
 1. **LearnAgent**: Answers questions about Microsoft products using the Microsoft Learn MCP (Model Context Protocol) endpoint
-2. **EnterpriseKnowledgeAgent**: Retrieves enterprise-specific knowledge from an Azure AI Foundry agent
+2. **EnterpriseKnowledgeAgent**: Retrieves enterprise-specific knowledge from a Microsoft Foundry agent
 3. **ReportAgent**: Consolidates information from the previous agents into a detailed Markdown report
 
 **Key Features:**
@@ -155,5 +155,3 @@ See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SUPPORT.md](SUPPORT.md) for co
 Please report security vulnerabilities following the guidelines in [SECURITY.md](SECURITY.md).
 
 ---
-
-**WPC 2025 Milan** - Building the Future of Multi-Agent AI in Microsoft 365
