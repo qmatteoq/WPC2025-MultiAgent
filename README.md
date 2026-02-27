@@ -1,6 +1,4 @@
-# WPC 2025 Milan - Multi-Agent Scenarios in the Microsoft 365 Ecosystem
-
-Welcome to the **WPC 2025 Multi-Agent Demo Repository**! This collection showcases various multi-agent architectures and patterns within the Microsoft 365 ecosystem, demonstrating how AI agents can collaborate, orchestrate workflows, and provide intelligent assistance across different scenarios.
+# MCAPS Tech Connect 2026 - Building multi-agent experiences in the Microsoft 365 ecosystem
 
 ## 🎯 Overview
 
